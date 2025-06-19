@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>signup</title>
+     <!-- css supporting files -->
+     <link rel="stylesheet" href="../static/files/css/bootstrap.min.css">
+     <link rel="stylesheet" href="../static/files/css/lightslider.css">
+     <link rel="stylesheet" href="../static/files/css/style.css">
+     <!-- JS supporting files -->
+     <script src="../static/files/js/bootstrap.min.js"></script>
+     <sciprt src="../static/files/js/bootstrap.bundle.min.js"></script>
+     <script src="../static/files/js/jquery.js"></script>
+     <script src="../static/files/js/lightslider.js"></script>
+     <script src="../static/files/js/script.js"></script>
+</head>
+<body>
+    <div class="container-fluid">
+        {% include 'navbar.html' %}
+    </div>
+    <br>
+    <section class="row">
+        <div class="col-md-6 mx-auto">
+            <div class="card shadow p-2">
+                <h3>Create An Account</h3>
+                <span style="color: green;">{{success}}</span>
+                <fieldset>
+                    <form action="/signup" method="POST">
+                       <input type="text" name="username" id="" class="form-control" placeholder="Your Username" required>
+                       <br>
+                       <input type="email" name="email" id="" class="form-control" placeholder="Your email" required>
+                       <br>
+                       <input type="tel" name="Phone" id="" class="form-control" placeholder="Your Phone:+254700000000" required>
+                       <br>
+                       <input type="password" name="password1" id="" class="form-control" placeholder="Your Password" required>
+                        <span style="color: red;">{{error}}</span>
+                       <br>
+                       <input type="password" name="password2" id="" class="form-control" placeholder="confirm password" required>
+                       <span style="color: red;">{{error2}}</span>
+                       <br>
+                       <input type="submit" value="Sign Up" class="btn btn-info">
+                    </form>
+                </fieldset>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
+
+
+<!-- model (where we store our data) -table users-->
+<!-- view(what user can see) -signup.html-->
+<!-- controls(what connects our view to our model) - flask(app.py) -->

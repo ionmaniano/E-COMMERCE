@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>upload</title>
+     <!-- css supporting files -->
+     <link rel="stylesheet" href="../static/files/css/bootstrap.min.css">
+     <link rel="stylesheet" href="../static/files/css/lightslider.css">
+     <link rel="stylesheet" href="../static/files/css/style.css">
+     <!-- JS supporting files -->
+     <script src="../static/files/js/bootstrap.min.js"></script>
+     <sciprt src="../static/files/js/bootstrap.bundle.min.js"></script>
+     <script src="../static/files/js/jquery.js"></script>
+     <script src="../static/files/js/lightslider.js"></script>
+     <script src="../static/files/js/script.js"></script>
+
+</head>
+<body>
+    <div class="container-fluid">
+        {% include 'navbar.html' %}
+        <br>
+        <div class="row">
+            <div class="col-md-6 ms-5">
+                <div class="card shadow p-2">
+                    <h5 class="m-2">{{message}}</h5>
+                    <form action="/upload" method="POST" enctype="multipart/form-data" class="form-control">
+                        <!-- action attribute specify a url which the form's data is sent when submitted, method att tells  how to send data to a web server. encype att allows upload of non-text data like images,audio etc -->
+                        <br>
+                        <h6>Product Id</h6>
+                        <input type="number" class="form-control" name="product_id" required>
+                        <br>
+                        <h6>Product Name</h6>
+                        <input type="text" class="form-control" name="product_name" required>
+                        <br>
+                        <h6>Product description</h6>
+                        <textarea id="" cols="30" rows="3" class="form-control" name="product_desc" required></textarea>
+                        <br>
+                        <h6>product cost</h6>
+                        <input type="number"id="cost"class="form-control"name="product_cost" required>
+                        <br>
+                        <h6>Product Cartegory</h6>
+                        <select name="product_category" required id=""class="form-control">
+                            <option value="Bags">Bags</option>
+                            <option value="Hats">Hats</option>
+                            <option value="Cloths">Cloths</option>
+                            <option value="Shoes">Shoes</option>
+                            <option value="Others">Others</option>
+                        </select>
+                        <br>
+                        <h6>Product image</h6>
+                        <input type="file" name="product_image_name" id="" class="form-control">
+                        <br><br>
+                        <input type="submit" value="Add Product" class="btn btn-success" required>
+                    </form>
+
+                </div>
+
+            </div>
+            
+        </div>
+    </div>
+</body>
+</html>

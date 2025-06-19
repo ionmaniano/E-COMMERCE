@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Step X</title>
+        <!-- css supporting files -->
+        <link rel="stylesheet" href="../static/files/css/bootstrap.min.css">
+        <link rel="stylesheet" href="../static/files/css/lightslider.css">
+        <link rel="stylesheet" href="../static/files/css/style.css">
+        <!-- JS supporting files -->
+        <script src="../static/files/js/bootstrap.min.js"></script>
+        <script src="../static/files/js/bootstrap.bundle.min.js"></script>
+        <script src="../static/files/js/jquery.js"></script>
+        <script src="../static/files/js/lightslider.js"></script>
+        <script src="../static/files/js/script.js"></script>
+    </head>
+<body>
+      <!--  we are using jinja2 to connect navbar.html to index -->
+    <div class="container-fluid">
+        {% include 'navbar.html' %}
+        <br>
+        <section class="row">
+            <div class="col-md-4">
+                <img src="../static/images/{{product [5]}}" alt="image gotten from DB" class="img-thumbnail shadow">
+                <div class="overlay">
+                    
+                </div>
+                <h2 style="font-family: Arial, Helvetica, sans-serif;">{{product [1]}}</h2>
+            </div>
+            <div class="col-md-8">
+                <p class="text-muted">{{product [2]}}</p>
+                <b class="text-warning">KES {{product [3]}}</b>
+                <br>
+                <b class="text-danger">Category: {{product [4]}}</b>
+                <br>
+                {% if session['key'] %}
+                    <div class="card shadow p-3 text-center" style="background-color: green;">
+                        <h3>Pay Using Mpesa</h3>
+                        <form action="/mpesa" method="POST">
+                            <input type="tel" name="phone"  class="form-control" placeholder="Enter Mpesa Number:+254700000000" required>
+                            <br>
+                            <input type="number" name="amount" class="form-control" value="{{product [3]}}" readonly>
+                            <br>
+                            <input type="submit" value="Pay Now" class="btn btn-dark">
+                        </form>
+                    </div>
+                {% else %}
+                    <h5>Please sign in to make payments</h5>
+                    <a href="/login" class="btn btn-info btn-sm">Sign In Here</a>
+                {% endif %}
+            </div>
+        </section>
+        <br>
+        <br>
+        {% include 'footer.html' %}
+    </div>
+</body>
+</html>
